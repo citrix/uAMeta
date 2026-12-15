@@ -10,5 +10,22 @@
         "url": "https://raw.githubusercontent.com/citrix/CEI-configuration/version/9.0/config-dist/configuration-without-sigma-rules.zip"
       }
     }
+  },
+  "documentation_links": {
+    "9.0": {
+      "home": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/current-release.html",
+      "credential_store": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/uxm-features-configuration/username-and-configuration-setting-encryption-2.html#configuration-settings",
+      "central_configuration": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/central-config-file-management.html",
+      "backend_splunk_http_event_collector": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/backend/configuring-splunk-http-event-collector.html",
+      "backend_kafka": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/backend/configuring-apache-kafka-confluent-rest-proxy.html",
+      "backend_elasticsearch": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/backend/installing-elasticsearch.html",
+      "backend_azure_event_hubs": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/backend/configuring-microsoft-azure-data-explorer-adx-even.html",
+      "backend_splunk_apps": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/installing-experience-insights/installing-the-splunk-apps.html",
+      "backend_splunk_universal_forwarder": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/installation/installing-experience-insights/installing-splunk-universal-forwarder.html",
+      "proxy_routes": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/kb/architecture/using-uberagent-with-a-proxy.html#adding-destination-to-proxy-mappings",
+      "proxy_credentials": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/kb/architecture/using-uberagent-with-a-proxy.html#proxy-authentication",
+      "proxy_environment_variables": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/kb/architecture/using-uberagent-with-a-proxy.html#configuring-a-proxy-via-system-variables",
+      "citrix_cloud_monitoring": "https://docs.citrix.com/us/en/citrix-experience-insights/current-release/uxm-features-configuration/citrix-cloud-monitoring.html"
+    }
   }
 }

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "configuration-templates.schema.json",
+  "title": "Citrix Experience Insights configuration template list",
+  "description": "Names, for each configuration release, the template archives and the documentation links that the Config & Support Tool uses. Readers ignore keys they do not know, so new keys can be added without changing schema_version.",
+  "type": "object",
+  "required": ["schema_version", "configuration_templates"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": {
+      "description": "Format version. Only an incompatible change increments it; a tool ignores a list with a version it does not read and downloads from GitHub instead.",
+      "const": 1
+    },
+    "configuration_templates": {
+      "description": "Templates by configuration release, as major.minor. A tool uses its own release or, if that is missing, the newest earlier release of the same major version.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9]{1,9}\\.[0-9]{1,9}$" },
+      "additionalProperties": { "$ref": "#/$defs/release" }
+    },
+    "documentation_links": {
+      "description": "Documentation links by configuration release, as major.minor. A tool uses the links of its own release or, if that is missing, of the newest earlier release, also of an earlier major version. For a link that the release does not name, or that is not an allowed address, the tool uses its built-in link.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9]{1,9}\\.[0-9]{1,9}$" },
+      "additionalProperties": { "$ref": "#/$defs/documentationLinks" }
+    }
+  },
+  "$defs": {
+    "release": {
+      "description": "The variants of one release's template, by name.",
+      "type": "object",
+      "required": ["full_template"],
+      "properties": {
+        "full_template": {
+          "description": "The complete template, including the Sigma threat detection rules. New configurations start from it.",
+          "$ref": "#/$defs/archive"
+        },
+        "without_sigma": {
+          "description": "The template without the Sigma threat detection rules.",
+          "$ref": "#/$defs/archive"
+        }
+      },
+      "additionalProperties": { "$ref": "#/$defs/archive" }
+    },
+    "archive": {
+      "description": "A configuration archive (configuration.zip layout: uberAgent.yaml at the top level).",
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "description": "HTTPS download URL. The server must send Access-Control-Allow-Origin: * (raw.githubusercontent.com does; github.com /raw/ and /blob/ links do not work). Plain HTTP is accepted only for 127.0.0.1 and localhost, for testing.",
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "description": "SHA-256 of the archive, as hex. When present, a download with another checksum is refused, so update it each time the archive changes.",
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "size": {
+          "description": "Size of the archive in bytes. When present, a download of another size is refused.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "documentationLinks": {
+      "description": "The documentation links of one release, by link name. Readers ignore link names they do not know.",
+      "type": "object",
+      "properties": {
+        "home": {
+          "description": "The start page of the documentation. The Documentation button in the top bar opens it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "credential_store": {
+          "description": "How the agent reads a secret from the credential store of the operating system. Secret fields with a secure reference link to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "central_configuration": {
+          "description": "How to deploy a configuration from a file share (central configuration, CCFM). The export step and the Finish card link to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "backend_splunk_http_event_collector": {
+          "description": "Setup guide for the Splunk HTTP Event Collector, on the Configure Backends step.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "backend_kafka": {
+          "description": "Setup guide for Apache Kafka with the Confluent REST Proxy, on the Configure Backends step.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "backend_elasticsearch": {
+          "description": "Setup guide for Elasticsearch, on the Configure Backends step.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "backend_azure_event_hubs": {
+          "description": "Setup guide for Azure Data Explorer with Azure Event Hubs, on the Configure Backends step.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "backend_splunk_apps": {
+          "description": "How to install the Citrix Experience Insights Splunk apps. The setup card for Splunk over TCP links to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "backend_splunk_universal_forwarder": {
+          "description": "How to install the Splunk Universal Forwarder. The setup card for Splunk over TCP links to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "proxy_routes": {
+          "description": "How proxy routes work. The Proxy Routes editor links to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "proxy_credentials": {
+          "description": "How proxy credentials work. The Proxy Credentials editor links to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "proxy_environment_variables": {
+          "description": "How to set the proxy environment variables for the agent service. The Proxy editor links to it.",
+          "$ref": "#/$defs/documentationUrl"
+        },
+        "citrix_cloud_monitoring": {
+          "description": "How to set up Citrix Cloud monitoring and its prerequisites. The Citrix Cloud Config editor links to it.",
+          "$ref": "#/$defs/documentationUrl"
+        }
+      },
+      "additionalProperties": { "$ref": "#/$defs/documentationUrl" }
+    },
+    "documentationUrl": {
+      "description": "HTTPS address of a page on docs.citrix.com or stage-docs.citrix.com, without user information or port. The tool opens no other site. A fragment (#section) is allowed. Write the address in its normal form: the scheme and the site name in lowercase, and a / after the site name. The tool does not use an address in another form.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://(stage-)?docs\\.citrix\\.com/"
+    }
+  }
+}
